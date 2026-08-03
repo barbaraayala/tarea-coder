@@ -10,8 +10,9 @@ let resp3="a";
 let puntos=0;
 let respuestaUsuario="";
 
-const pedirRespuesta=(pregunta, respuesta) => {
-    let respuestaUsuario = prompt(pregunta);
+const pedirRespuesta=(pregunta) => {
+    respuestaUsuario = prompt(pregunta);
+    return respuestaUsuario;
     
 }
 
@@ -32,18 +33,21 @@ for (let i=1; i<=4; i++){
 
     switch(i){
         case 1:
-            if (verificarRespuestas(preg1, resp1)) {
+            respuestaUsuario = pedirRespuesta(preg1);
+            if (verificarRespuestas(respuestaUsuario, resp1)) {
                 puntos++;
             }
           
             break;  
          case 2:
-           if (verificarRespuestas(preg2, resp2)) {
+            respuestaUsuario = pedirRespuesta(preg2);
+           if (verificarRespuestas(respuestaUsuario, resp2)) {
                 puntos++;
             }
             break;  
             case 3:
-                if (verificarRespuestas(preg3, resp3)) {
+                respuestaUsuario = pedirRespuesta(preg3);           
+                if (verificarRespuestas(respuestaUsuario , resp3)) {
                     puntos++;
                 }
             break;  
@@ -63,3 +67,10 @@ for (let i=1; i<=4; i++){
         alert("MAL AHI TENES " + puntosTotales + " PUNTO");
     }}
     resultadoFinal(puntos);
+
+
+
+
+
+
+    
