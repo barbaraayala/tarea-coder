@@ -1,45 +1,65 @@
+let preg1="¿Cuantos contienentes hay en el mundo? \n a) 5 \n b) 6 \n c) 7";
+let resp1="a";
+
+let preg2="¿Cuantos oseanos hay en el mundo? \n a) 7 \n b) 9 \n c) 5 ";
+let resp2="c";
+
+let preg3="¿Cuantos paises hay en el mundo? \n a) 195 \n b) 200 \n c) 180 ";
+let resp3="a";
 
 let puntos=0;
 let respuestaUsuario="";
+
+const pedirRespuesta=(pregunta, respuesta) => {
+    let respuestaUsuario = prompt(pregunta);
+    
+}
+
+function verificarRespuestas (respuestaUsuario, respuesta) {
+    
+    if (respuestaUsuario === respuesta) {
+        alert("Respuesta correcta");
+        return true; 
+    } else {
+        alert("Respuesta incorrecta");
+        return false; 
+    }
+    return respuestaUsuario === respuesta;
+};
+
 
 for (let i=1; i<=4; i++){
 
     switch(i){
         case 1:
-            respuestaUsuario=prompt("Pregunta 1: ¿Cuantos contienentes hay en el mundo? \n a) 5 \n b) 6 \n c) 7");
-            if (respuestaUsuario === "a") {   
-                alert("Respuesta correcta");
+            if (verificarRespuestas(preg1, resp1)) {
                 puntos++;
-            }else{
-                alert("Respuesta incorrecta");
             }
+          
             break;  
          case 2:
-            respuestaUsuario=prompt("Pregunta 2: ¿Cuantos oseanos hay en el mundo? \n a) 7 \n b) 9 \n c) 5 ");   
-            if (respuestaUsuario === "c") {   
-                alert("Respuesta correcta");
+           if (verificarRespuestas(preg2, resp2)) {
                 puntos++;
-            }else{
-                alert("Respuesta incorrecta");
             }
             break;  
             case 3:
-            respuestaUsuario=prompt("Pregunta 3: ¿Cuantos paises hay en el mundo? \n a) 195 \n b) 200 \n c) 180 ");
-            if (respuestaUsuario === "a") {   
-                alert("Respuesta correcta");
-                puntos++;
-            }else{
-                alert("Respuesta incorrecta");
-            }
+                if (verificarRespuestas(preg3, resp3)) {
+                    puntos++;
+                }
             break;  
             default:
             alert("No hay mas preguntas");
     }}
 
-    if (puntos === 3){
-        alert("BIEN AHIIII !!! TENES " + puntos + " PUNTOS"); ;
-    }else if (puntos === 2){
-        alert("VA QUERIENDO TENES " + puntos + " PUNTOS");
-    }else{
-        alert("MAL AHI TENES " + puntos + " PUNTO");
+  
+
+ function resultadoFinal(puntosTotales){
+    if (puntosTotales === 3){
+        alert("BIEN AHIIII !!! TENES " + puntosTotales + " PUNTOS");
+    }   else if (puntosTotales === 2){
+        alert("VA QUERIENDO TENES " + puntosTotales + " PUNTOS");
     }
+    else{
+        alert("MAL AHI TENES " + puntosTotales + " PUNTO");
+    }}
+    resultadoFinal(puntos);
